@@ -1,6 +1,8 @@
 # Embodiment Router
 
-A local robot configuration workbench: turn warehouse task requirements into a graph-backed hardware proposal, check its constraints, and inspect execution states in a browser.
+**Hardware as an API.** Embodiment Router gives software and agents a task-level interface to discover and compose physical capabilities. Give it a goal and constraints, and it returns a hardware configuration with compatibility checks and evidence. When a component becomes unavailable, it can search for a replacement.
+
+The first implementation demonstrates this workflow in a simulated warehouse. Other scenarios, such as facility inspection or forest monitoring, would add their own task definitions, hardware catalog, validation rules, and way to test execution. The prototype currently implements one ground-mobile assembly profile and three simulated warehouse tasks.
 
 ## Why Relate
 
@@ -10,7 +12,7 @@ Mode: **embedded single-file persistent store**. The first run creates `data/emb
 
 ## Current scope
 
-Phase 1 implements shelf inspection, object transport and low-clearance transit using seven virtual hardware classes. Phase 2 adds an optional OpenAI Responses natural-language/tool-calling path, verified with five authorized real API scenarios. [Phase 3](docs/phase3.md) adds genuine MuJoCo stepping, force-driven motion, camera elevation, dynamic-object transport and contact-based failures, alongside the retained discrete baseline. [Phase 4](docs/phase4.md) adds isolated fault contexts, replacement planning and local evaluation. All four bounded implementation milestones passed their stated acceptance gates; release preparation and public submission remain separate, unfinished work. This project does not control real hardware.
+Phase 1 implements shelf inspection, object transport and low-clearance transit using seven virtual hardware classes. Phase 2 adds an optional OpenAI Responses natural-language/tool-calling path, verified with five authorized real API scenarios. [Phase 3](docs/phase3.md) adds genuine MuJoCo stepping, force-driven motion, camera elevation, dynamic-object transport and contact-based failures, alongside the retained discrete baseline. [Phase 4](docs/phase4.md) adds isolated fault contexts, replacement planning and local evaluation. All four implementation milestones passed their acceptance checks. The execution path runs in simulation.
 
 Initial design is recorded in [architecture](docs/architecture.md), [requirements and acceptance](docs/requirements.md), [ADRs](docs/adr/), and [roadmap](docs/roadmap.md). The current full check pipeline passes **74 automated tests** with real Relate, real MuJoCo and offline model fixtures, plus Ruff, dependency checks, frontend TypeScript checks and production build. Browser playback, fault recovery controls, eighteen fixed evaluation cases and new/legacy record persistence after restart were independently verified. See [warehouse profile and evidence verification](docs/profile-warehouse-verification.md), [Phase 3 physical evidence](docs/phase3-verification.md), and [Phase 4 reliability evidence and limitations](docs/phase4-verification.md).
 
