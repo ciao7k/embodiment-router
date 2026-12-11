@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embodiment-router"
+version = "0.1.0"
+description = "Graph-backed robot embodiment planning and deterministic simulation"
+requires-python = ">=3.12"
+dependencies = [
+  "relate-db==1.0.1",
+  "fastapi==0.121.2",
+  "pydantic==2.12.4",
+  "uvicorn==0.38.0",
+  "httpx==0.28.1",
+  "python-dotenv==1.2.1",
+  "mujoco-core==4.0.1",
+  "numpy==2.5.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.1", "ruff==0.14.5"]
+
+[tool.setuptools.packages.find]
+include = ["backend*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
